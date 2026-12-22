@@ -1,14 +1,40 @@
-# IntelliJ IDEA
-.idea/
-*.iml
-
-# Maven
-target/
-
 # Environment variables
 .env
 .env.*
 !.env.example
 
+# Maven
+**/target/
+**/build/
+.mvn/wrapper/maven-wrapper.jar
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Eclipse / STS
+**/.apt_generated/
+**/.classpath
+**/.factorypath
+**/.project
+**/.settings/
+**/.springBeans
+**/.sts4-cache
+
+# NetBeans
+**/nbproject/private/
+**/nbbuild/
+**/nbdist/
+**/.nb-gradle/
+
+# VS Code
+.vscode/
+
 # Logs
 *.log
+
+# OS files
+.DS_Store
+Thumbs.db
