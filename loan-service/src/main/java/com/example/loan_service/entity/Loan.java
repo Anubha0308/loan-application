@@ -1,7 +1,6 @@
-package com.example.LoanApplication.loanService.entity;
+package com.example.loan_service.entity;
 
-import com.example.LoanApplication.loanService.enums.LoanStatus;
-import com.example.LoanApplication.userService.entity.User;
+import com.example.loan_service.enums.LoanStatus;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -20,9 +19,7 @@ public class Loan {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long loanId;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "userId", nullable = false)
-    private User user;
+    private Long userId;
 
     private Double loanAmount;//this should be non-negative
     private Double interestRate;//this should be non-negative

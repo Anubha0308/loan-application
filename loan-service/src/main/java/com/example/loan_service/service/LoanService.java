@@ -1,19 +1,16 @@
-package com.example.LoanApplication.loanService.service;
+package com.example.loan_service.service;
 
-import com.example.LoanApplication.loanService.dto.LoanCreateReqDTO;
-import com.example.LoanApplication.loanService.dto.LoanCreateRespDTO;
-import com.example.LoanApplication.loanService.entity.Loan;
-import com.example.LoanApplication.loanService.enums.LoanStatus;
-import com.example.LoanApplication.loanService.repository.LoanRepository;
-import com.example.LoanApplication.userService.api.UserLookUp;
-import com.example.LoanApplication.userService.entity.User;
+import com.example.loan_service.dto.LoanCreateReqDTO;
+import com.example.loan_service.dto.LoanCreateRespDTO;
+import com.example.loan_service.entity.Loan;
+import com.example.loan_service.enums.LoanStatus;
+import com.example.loan_service.repository.LoanRepository;
 import org.springframework.stereotype.Service;
 
 
 @Service
 public class LoanService {
 
-    private final UserLookUp userLookUp;
     private final LoanRepository loanRepository;
     private final LoanApprovalService loanApprovalService;
 

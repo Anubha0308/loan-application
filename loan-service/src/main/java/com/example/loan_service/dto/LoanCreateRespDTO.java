@@ -1,4 +1,4 @@
-package com.example.LoanApplication.loanService.dto;
+package com.example.loan_service.dto;
 
 import com.example.LoanApplication.loanService.enums.LoanStatus;
 import lombok.*;

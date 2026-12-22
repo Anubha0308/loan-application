@@ -1,4 +1,4 @@
-package com.example.LoanApplication.loanService.dto;
+package com.example.loan_service.dto;
 
 import lombok.*;
 
