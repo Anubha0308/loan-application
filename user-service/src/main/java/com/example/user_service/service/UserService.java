@@ -1,7 +1,6 @@
 package com.example.user_service.service;
 
-import com.example.LoanApplication.common.exception.UserNotFoundException;
-import com.example.user_service.api.UserLookUp;
+import com.example.user_service.exception.UserNotFoundException;
 import com.example.user_service.dto.UserCreateReqDto;
 import com.example.user_service.dto.UserCreateRespDto;
 import com.example.user_service.entity.User;
@@ -12,7 +11,7 @@ import org.springframework.stereotype.Service;
 
 
 @Service
-public class UserService implements UserLookUp {
+public class UserService {
 
     private final UserRepository userRepository;
 
@@ -22,7 +21,7 @@ public class UserService implements UserLookUp {
 
     public UserCreateRespDto createUser(UserCreateReqDto userCreateReqDto) {
         User user = mapToEntity(userCreateReqDto);
-        if(emailExists(user)) {
+        if(emailExists(user.getEmail())) {
             throw new DuplicateResourceException(
                     "An account with this email already exists. Please use a different email.");
         }
@@ -31,20 +30,9 @@ public class UserService implements UserLookUp {
 
     }
 
-    @Override
-    public User getUserByEmail(String email) {
-
-        return userRepository.findByEmail(email)
-                .orElseThrow(() -> new UserNotFoundException(
-                        "User with email " + email + " not found."));
-    }
-
     public UserCreateRespDto findUserByEmail(String email) {
 
-        User user = userRepository.findAll()
-                .stream()
-                .filter(u -> u.getEmail().equals(email))
-                .findFirst()
+        User user = userRepository.findByEmail(email)
                 .orElseThrow(() -> new UserNotFoundException(
                         "User with email " + email + " not found."));
 
@@ -69,11 +57,12 @@ public class UserService implements UserLookUp {
                 .firstName(user.getFirstName())
                 .lastName(user.getLastName())
                 .email(user.getEmail())
+                .phoneNumber(user.getPhoneNumber())
                 .createdAt(user.getCreatedAt())
                 .build();
     }
 
-    private boolean emailExists(User user) {
-        return userRepository.existsByEmail(user.getEmail());
+    public boolean emailExists(String email) {
+        return userRepository.existsByEmail(email);
     }
 }

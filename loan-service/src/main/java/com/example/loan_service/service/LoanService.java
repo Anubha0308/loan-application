@@ -4,6 +4,8 @@ import com.example.loan_service.dto.LoanCreateReqDTO;
 import com.example.loan_service.dto.LoanCreateRespDTO;
 import com.example.loan_service.entity.Loan;
 import com.example.loan_service.enums.LoanStatus;
+import com.example.loan_service.integration.user.UserClient;
+import com.example.loan_service.integration.user.UserResponseDTO;
 import com.example.loan_service.repository.LoanRepository;
 import org.springframework.stereotype.Service;
 
@@ -11,29 +13,29 @@ import org.springframework.stereotype.Service;
 @Service
 public class LoanService {
 
+    private final UserClient userClient;
     private final LoanRepository loanRepository;
     private final LoanApprovalService loanApprovalService;
 
-    public LoanService(UserLookUp userLookUp, LoanRepository loanRepository, LoanApprovalService loanApprovalService) {
-        this.userLookUp = userLookUp;
+    public LoanService(UserClient userClient, LoanRepository loanRepository, LoanApprovalService loanApprovalService) {
+        this.userClient = userClient;
         this.loanRepository = loanRepository;
         this.loanApprovalService = loanApprovalService;
     }
 
     public LoanCreateRespDTO requestLoan(LoanCreateReqDTO loanCreateReqDTO) {
-
-        //get the userId from email here
-        User user = userLookUp.getUserByEmail(
-                loanCreateReqDTO.getUserEmail());
-
-        Loan loan = mapToEntity(loanCreateReqDTO, user);
+        UserResponseDTO user = userClient.getUserByEmail(loanCreateReqDTO.getUserEmail());
+        if (user.getUserId() == null) {
+            throw new IllegalStateException("User service response did not include a user ID.");
+        }
+        Loan loan = mapToEntity(loanCreateReqDTO, user.getUserId());
         Loan loanResp = loanRepository.save(loan);
         return mapToDto(loanResp);
     }
 
-    private Loan mapToEntity(LoanCreateReqDTO request, User user) {
+    private Loan mapToEntity(LoanCreateReqDTO request, Long userId) {
         return Loan.builder()
-                .user(user)
+                .userId(userId)
                 .loanAmount(request.getLoanAmount())
                 .interestRate(request.getInterestRate())
                 .duration(request.getDuration())

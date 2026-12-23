@@ -1,6 +1,6 @@
 package com.example.loan_service.dto;
 
-import com.example.LoanApplication.loanService.enums.LoanStatus;
+import com.example.loan_service.enums.LoanStatus;
 import lombok.*;
 
 import java.time.LocalDate;

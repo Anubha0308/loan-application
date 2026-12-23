@@ -41,4 +41,22 @@ public class UserController {
                 .build();
     }
 
+    //but what if the user is not found, then what should we return
+    @GetMapping("/get-info/{email}")
+    public ApiResponse<UserCreateRespDto> getUserInfo(@PathVariable String email) {
+
+        if(!userService.emailExists(email)) {
+            return ApiResponse.<UserCreateRespDto>builder()
+                    .success(false)
+                    .message("User not found")
+                    .data(null)
+                    .build();
+        }
+        UserCreateRespDto user = userService.findUserByEmail(email);
+        return ApiResponse.<UserCreateRespDto>builder()
+                .success(true)
+                .message("User information retrieved successfully")
+                .data(user)
+                .build();
+    }
 }

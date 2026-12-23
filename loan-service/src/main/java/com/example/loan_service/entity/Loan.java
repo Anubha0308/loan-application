@@ -7,7 +7,7 @@ import lombok.*;
 import java.time.LocalDate;
 
 @Entity
-@Table(name ="loans")
+@Table(name ="loans-micro")
 @Builder
 @Getter
 @Setter
