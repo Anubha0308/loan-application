@@ -4,8 +4,10 @@ import com.example.loan_service.dto.LoanCreateReqDTO;
 import com.example.loan_service.dto.LoanCreateRespDTO;
 import com.example.loan_service.entity.Loan;
 import com.example.loan_service.enums.LoanStatus;
+import com.example.loan_service.event.LoanStatusChangedEvent;
 import com.example.loan_service.integration.user.UserClient;
 import com.example.loan_service.integration.user.UserResponseDTO;
+import com.example.loan_service.kafka.LoanEventProducer;
 import com.example.loan_service.repository.LoanRepository;
 import org.springframework.stereotype.Service;
 
@@ -16,11 +18,13 @@ public class LoanService {
     private final UserClient userClient;
     private final LoanRepository loanRepository;
     private final LoanApprovalService loanApprovalService;
+    private final LoanEventProducer loanEventProducer;
 
-    public LoanService(UserClient userClient, LoanRepository loanRepository, LoanApprovalService loanApprovalService) {
+    public LoanService(UserClient userClient, LoanRepository loanRepository, LoanApprovalService loanApprovalService, LoanEventProducer loanEventProducer) {
         this.userClient = userClient;
         this.loanRepository = loanRepository;
         this.loanApprovalService = loanApprovalService;
+        this.loanEventProducer = loanEventProducer;
     }
 
     public LoanCreateRespDTO requestLoan(LoanCreateReqDTO loanCreateReqDTO) {
@@ -55,12 +59,23 @@ public class LoanService {
                 .build();
     }
 
+    private LoanStatusChangedEvent mapToEvent(Loan loan) {
+        return new LoanStatusChangedEvent(
+                java.util.UUID.randomUUID(),
+                loan.getLoanId().toString(),
+                loan.getUserId().toString(),
+                loan.getLoanStatus().name(),
+                java.time.LocalDateTime.now()
+        );
+    }
+
     public void reviewLoan(Long loanId) {
         Loan loan = loanRepository.findById(loanId)
                 .orElseThrow(() -> new RuntimeException("Loan with ID " + loanId + " not found."));
 
             //loanApproval ki responsibility loanApprovalService ki hai
         loanApprovalService.approveLoan(loan);
+        loanEventProducer.publish(mapToEvent(loan));
         loanRepository.save(loan);
     }
 

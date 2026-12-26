@@ -9,8 +9,8 @@ import org.springframework.stereotype.Service;
 public class LoanApprovalService {
 
     public void approveLoan(Loan loan) {
-        loan.setLoanStatus(LoanStatus.APPROVED);
-    }
-    //what logic should i write here
 
+        loan.setLoanStatus(LoanStatus.APPROVED);
+        //here we have update the status of the loan
+    }
 }

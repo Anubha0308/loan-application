@@ -7,7 +7,6 @@ public record LoanStatusChangedEvent(
         UUID eventId,
         String loanId,
         String userId,
-        String oldStatus,
         String newStatus,
         LocalDateTime occurredAt
 ) {}
