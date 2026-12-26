@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: loan-service
+  datasource:
+    url: jdbc:mysql://localhost:3306/loan_application
+    username: root
+    password: "Anu@mysql@0308"
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      acks: all # Wait for leader + all in-sync replicas
+      retries: 3
+      properties:
+        enable.idempotence: true # Prevents broker duplicates during producer retries
+        max.in.flight.requests.per.connection: 5
+        spring.json.add.type.headers: false
+
+server:
+  port: 8082
+
+services:
+  user:
+    base-url: http://localhost:8081
+

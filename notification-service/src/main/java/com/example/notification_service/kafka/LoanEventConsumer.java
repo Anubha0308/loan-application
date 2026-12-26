@@ -1,0 +1,18 @@
+package com.example.notification_service.kafka;
+
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.kafka.annotation.KafkaListener;
+import org.springframework.stereotype.Service;
+
+@Slf4j
+@Service
+public class LoanEventConsumer {
+
+
+    @KafkaListener(topics = "status-change-topic", groupId = "notification-service")
+    public void consume(String message) {
+        log.info("Consumed message: {}", message);
+        // Add your business logic here
+
+    }
+}
