@@ -12,7 +12,7 @@ public class LoanEventConsumer {
     @KafkaListener(topics = "status-change-topic", groupId = "notification-service")
     public void consume(String message) {
         log.info("Consumed message: {}", message);
-        // Add your business logic here
+        //database me to we have already saved, here we will inform the user to check the status of the loan
 
     }
 }
