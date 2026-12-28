@@ -31,8 +31,7 @@ public class Loan {
     private LocalDate date;
     private LocalDate updatedDate;
 
-    //when the loan is first created the status should be pending
-
+    //when the loan is first created the status should be under_review
     @PrePersist
     public void onCreate() {
         this.date = LocalDate.now();

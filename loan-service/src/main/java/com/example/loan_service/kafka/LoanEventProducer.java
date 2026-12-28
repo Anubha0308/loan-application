@@ -15,7 +15,7 @@ public class LoanEventProducer {
     }
 
     public void publish(LoanStatusChangedEvent event) {
-        template.send("status-change-topic", String.valueOf(event.eventId()), event)
+        template.send("status-change-topic", String.valueOf(event.eventId()), event)//topic, key, value
                 .whenComplete((result, ex) -> {
                     if (ex != null) {
                         log.error("Failed to publish eventId={}", event.eventId(), ex);
@@ -28,4 +28,4 @@ public class LoanEventProducer {
                 });
     }
 }
-
+//we have made it asynchronous here by using whenComplete method

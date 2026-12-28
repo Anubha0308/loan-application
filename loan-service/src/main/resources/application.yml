@@ -1,29 +1,29 @@
 spring:
   application:
     name: loan-service
-  datasource:
+  datasource: # configures the connection details to your database
     url: jdbc:mysql://localhost:3306/loan_application
     username: root
     password: "Anu@mysql@0308"
   jpa:
     hibernate:
-      ddl-auto: update
+      ddl-auto: update #automatically creates new tables or adds missing columns to match your entities.
     show-sql: true
     properties:
       hibernate:
         format_sql: true
 
   kafka:
-    bootstrap-servers: localhost:9092
+    bootstrap-servers: localhost:9092 #specifies the initial list of host/port pairs that your application uses to establish its first connection to an Apache Kafka cluster.
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
       acks: all # Wait for leader + all in-sync replicas
       retries: 3
       properties:
-        enable.idempotence: true # Prevents broker duplicates during producer retries
-        max.in.flight.requests.per.connection: 5
-        spring.json.add.type.headers: false
+        enable.idempotence: true
+        max.in.flight.requests.per.connection: 5 #can be <=5
+        spring.json.add.type.headers: false #no metadata in headers added
 
 server:
   port: 8082
@@ -31,4 +31,11 @@ server:
 services:
   user:
     base-url: http://localhost:8081
-
+#a custom configuration block defined by the developer or a third-party library to store connection details (like URLs, timeouts, or API keys) for external microservices or APIs
+#spring:
+#  jpa:
+#    open-in-view: false
+#    properties:
+#      hibernate:
+#        jdbc:
+#          batch_size: 20 some performance optimization settings

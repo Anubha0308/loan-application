@@ -2,18 +2,18 @@ spring:
   application:
     name: notification-service
   kafka:
-    bootstrap-servers: localhost:9092
+    bootstrap-servers: localhost:9092 #application ko batana hai ki kafka cluster is running where
     consumer:
       group-id: notification-service
-      enable-auto-commit: false
+      enable-auto-commit: false #default true hota hai
       auto-offset-reset: earliest #Ensures the consumer reads from the beginning of the topic if no prior offset exists for this group.
-      key-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
+      key-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer #got it now
       value-deserializer: org.springframework.kafka.support.serializer.ErrorHandlingDeserializer
       properties:
         spring.deserializer.key.delegate.class: org.apache.kafka.common.serialization.StringDeserializer
         spring.deserializer.value.delegate.class: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
-        spring.json.use.type.headers: false
-        spring.json.value.default.type: com.example.notification_service.event.LoanStatusChangedEvent
+        spring.json.use.type.headers: false #this is for when Json Deserializer, if true it automatically attaches a hidden Kafka header (typically __TypeId__) containing the fully qualified class name of the object
+        spring.json.value.default.type: com.example.notification_service.event.LoanStatusChangedEvent #target class to map the JSON
     listener:
       ack-mode: record
 

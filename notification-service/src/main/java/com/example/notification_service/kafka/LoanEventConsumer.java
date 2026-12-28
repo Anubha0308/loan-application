@@ -14,6 +14,7 @@ public class LoanEventConsumer {
     public LoanEventConsumer(NotificationService notificationService) {
         this.notificationService = notificationService;
     }
+
     @KafkaListener(topics = "status-change-topic", groupId = "notification-service")
     public void consume(String message) {
         log.info("Consumed message: {}", message);
