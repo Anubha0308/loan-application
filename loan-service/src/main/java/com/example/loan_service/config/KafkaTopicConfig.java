@@ -9,7 +9,7 @@ import org.springframework.kafka.config.TopicBuilder;
 public class KafkaTopicConfig {
 
     @Bean
-    public NewTopic statusChangeTopic() {
+    public NewTopic statusChangeTopic() {//this is the bean definition
         return TopicBuilder.name("status-change-topic")
                 .partitions(3)
                 .replicas(1)
@@ -17,4 +17,5 @@ public class KafkaTopicConfig {
     }
 }
 //uses TopicBuilder
+//Kafka topic creation is handled by KafkaAdmin bean
 
