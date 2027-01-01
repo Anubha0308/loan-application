@@ -25,6 +25,8 @@ public class User {
     @Column(unique = true)
     private String email;//this email has to be unique for each user
     private int age;//this should have a check for age greater than 18
+
+    @Enumerated(EnumType.STRING)
     private Gender gender;//this should have a check male or female or other
     private String phoneNumber;
     private LocalDateTime createdAt;//this should be set to current date and time automatically and not be provided by user

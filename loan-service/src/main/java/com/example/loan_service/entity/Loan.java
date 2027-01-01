@@ -26,6 +26,7 @@ public class Loan {
     private int duration;
     private Double totalAmount;
 
+    @Enumerated(EnumType.STRING)
     @Builder.Default
     private LoanStatus loanStatus = LoanStatus.UNDER_REVIEW;
     private LocalDate date;
