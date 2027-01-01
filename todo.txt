@@ -1,0 +1,11 @@
+add redis image to docker-compose file
+add redis maven dependency to pom.xml
+add redis configuration to application.xml file
+make redis config class with @Configuration annotation
+something like CacheManager bean with some redis connection factory ??
+then some ObjectMapper
+there is something like how we want to stored dates in redis, as readable strings or not
+then RedisCacheConfiguration with takes key-serializer and object-serializer
+then our POJO should be implementing serializable interface(to convert it to stream of bytes)
+@Cacheable @CachePut @CacheEvict annotations should be used in service layers
+Cache-Aside pattern ??, TTL strategy(depends on usecases)
