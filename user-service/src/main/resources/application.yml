@@ -2,7 +2,7 @@ spring:
   application:
     name: user-service
   datasource:
-    url: jdbc:mysql://localhost:3306/user_service
+    url: jdbc:mysql://localhost:3306/loan_application
     username: root
     password: "Anu@mysql@0308"
   jpa:
@@ -18,11 +18,11 @@ spring:
       host: localhost
       port: 6379
 
-  cache:
+  cache: #this is configuration for caching
     type: redis
     redis:
       time-to-live: 600000 #10 minutes in milliseconds
       cache-null-values: false #prevents caching of null values
-      key-prefix: user-service::
+      key-prefix: "user-service::"
 server:
   port: 8081
